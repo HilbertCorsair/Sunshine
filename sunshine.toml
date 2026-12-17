@@ -1,0 +1,15 @@
+# Example configuration with the default values.
+# Copy to ~/.config/sunshine.toml, or pass it with --config.
+
+port = 8050
+# folder shown at start (the home folder if it does not exist)
+start_folder = "/data1-1/proxima1-soleil"
+
+# decoding worker processes, and processes per worker that share a sum
+workers = 2
+decode_processes = 4
+
+# the detector side announces every written data file here; "" turns it off
+redis_host = "195.221.8.84"
+redis_port = 6379
+redis_channel = "dectris-frames"
