@@ -1,0 +1,8 @@
+# wait a week before accepting a new release: hijacked ones are mostly caught by then
+minimumReleaseAge: 10080
+
+# no dependency may run an install script; a new one that wants to fails the install
+strictDepBuilds: true
+ignoredBuiltDependencies:
+  - '@swc/core'
+  - 'esbuild'

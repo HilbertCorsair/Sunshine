@@ -134,7 +134,7 @@ To work on it:
 
     pip install -e '.[test]' && pytest
     sunshine --no-browser        # one terminal
-    cd ui && npm start           # another: the page, reloading as you edit
+    cd ui && pnpm start          # another: the page, reloading as you edit
 
 No data at hand? `python -m sunshine.reader.synth DIR` grows some.
 

@@ -3,7 +3,7 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
   plugins: [react()],
-  // development: npm start, beside a running `sunshine --no-browser`
+  // development: pnpm start, beside a running `sunshine --no-browser`
   server: { proxy: { '/api': 'http://127.0.0.1:8050' } },
   build: {
     outDir: '../sunshine/static',

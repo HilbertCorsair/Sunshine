@@ -40,7 +40,10 @@ def main():
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
 
     if not os.path.isdir(STATIC):
-        raise SystemExit("The web page is not built: cd ui && npm ci && npm run build")
+        raise SystemExit(
+            "The web page is not built: "
+            "cd ui && pnpm install --frozen-lockfile && pnpm build"
+        )
     settings = config.load(args.config)
     query = ""
     if args.path:

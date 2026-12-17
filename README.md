@@ -12,9 +12,9 @@ Open a diffraction image. Look closely. Nothing else asked.
 
 ## Install
 
-Python ≥ 3.11. Node ≥ 20 to build the page.
+Python ≥ 3.11. Node ≥ 20 and pnpm 10 (`npm install -g pnpm@10`) to build the page.
 
-    cd ui && npm ci && npm run build && cd ..
+    cd ui && pnpm install --frozen-lockfile && pnpm build && cd ..
     python3 -m venv .venv
     .venv/bin/pip install .
 
