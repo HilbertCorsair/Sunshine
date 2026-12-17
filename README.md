@@ -1,64 +1,69 @@
 # Sunshine
 
-A standalone viewer for diffraction images: the MXCuBE "Data vis." tab without
-MXCuBE. It runs on your own machine, needs no login, and never writes to the data.
+Open a diffraction image. Look closely. Nothing else asked.
 
-- EIGER-style HDF5 (`*_master.h5` with its data files) and CBF series
-  (`name_0001.cbf`, `name_0002.cbf`...; one dataset per prefix)
-- sums of 1 to 50 frames at full resolution
-- resolution and ice rings, spots, 3D view of an area, contrast and colour maps
-- follows running collections through the detector's Redis channel (HDF5)
+![Sunshine showing a synthetic dataset](docs/sunshine.png)
+
+- **Reads** EIGER-style HDF5 (`*_master.h5`) and CBF series (`name_0001.cbf`…)
+- **Sums** 1 to 50 frames, at full resolution
+- **Shows** resolution and ice rings, spots, counts and d-spacing, any area in 3D
+- **Follows** a running collection, frame by frame (HDF5)
+- **Stays** on your machine: no login, and your data is only ever read
 
 ## Install
 
-Needs Python 3.11 or newer, and Node 20 or newer to build the page.
+Python ≥ 3.11. Node ≥ 20 to build the page.
 
     cd ui && npm ci && npm run build && cd ..
-    python3 -m venv .venv          # or use a conda environment
+    python3 -m venv .venv
     .venv/bin/pip install .
 
-After an update, run the same commands again.
+To update: pull, then repeat.
 
 ## Use
 
-    .venv/bin/sunshine                     # opens the browser
-    .venv/bin/sunshine /path/to/folder     # or a *_master.h5 or .cbf file
+    .venv/bin/sunshine                  # opens the browser
+    .venv/bin/sunshine /path/to/data    # a folder, a *_master.h5 or a .cbf
 
-`--port`, `--config FILE` and `--no-browser` are optional. If the port is taken,
-the next free one is used. Ctrl-C stops it.
-
-To change the start folder, the Redis server or the number of decoding processes,
-copy `sunshine.toml` to `~/.config/sunshine.toml` and edit it. The file shows the
-default values.
-
-The address of a view (dataset, frames, area) can be bookmarked.
-
-**Access:** Sunshine listens on 127.0.0.1 only. It has no login, so anyone logged
-in on the same machine can open it while it runs, and read the images that the
-person who started it can read.
-
-## CBF notes
-
-- Frame N is the Nth file present, so a missing file shifts the later numbers.
-- Geometry comes from the PILATUS header lines. Values missing there fall back to
-  defaults (beam at the image centre, 100 mm, 1 Å), which makes the rings wrong.
-- Pixels that are negative in the first frame are masked.
-
-## Develop
-
-    pip install -e '.[test]' && pytest
-    sunshine --no-browser      # in one terminal
-    cd ui && npm start         # in another: page with live reload
-
-| Where | What |
+| Do | To |
 |---|---|
-| `sunshine/app.py` | HTTP API |
-| `sunshine/live.py` | Redis feed, and preparing the next sum |
-| `sunshine/browse.py` | folder listing |
-| `sunshine/reader/` | HDF5 and CBF readers, decoding processes |
-| `ui/src/DataViewer/` | the page |
+| drag | select an area, see it in 3D |
+| click | open the spot under the pointer |
+| wheel · shift-drag · ctrl-drag | zoom · pan · zoom to a box |
+| ← → (with shift: 10) | step through frames |
+| **Follow live** | go where the detector goes |
 
-`python -m sunshine.reader.synth DIR` writes a small synthetic dataset to try.
+The address bar holds the view. Share it or bookmark it.
 
-The reader and the page come from the MXCuBE data viewer (LGPL v3 or later; see
-`COPYING` and `COPYING.LESSER`).
+Settings: copy [`sunshine.toml`](sunshine.toml) to `~/.config/sunshine.toml`.
+Options: `--port`, `--config FILE`, `--no-browser`.
+
+> Sunshine listens on 127.0.0.1 only. Without a login, anyone on the same machine
+> can open it while it runs, and see what the person who started it can read.
+
+How it works, and why: [docs/how-it-works.md](docs/how-it-works.md).
+
+## Gratitude
+
+Little here is new. Others found the way; we walked it with thanks.
+
+| Project | By | What it taught us |
+|---|---|---|
+| [adxv](https://adxv.scripps.edu/adxv.html) ([about](https://docs.desy.de/maxwell/applications/adxv/)) | Andrew Arvai, Scripps Research | A spot seen as a surface in 3D. Summing frames to lift weak signal. Following the beamline live. |
+| [Braggy](https://github.com/marcus-oscarsson/braggy) | Marcus Oskarsson | Diffraction belongs in a browser: a small Python server, a file panel, CBF beside HDF5. |
+| Braggy 2 (prototype, no longer public) | [Axel Bocciarelli](https://github.com/axelboc) | h5web as the canvas. Rings, beam centre and readout drawn in the page. The frame in the address. |
+| [Pumpkin](https://github.com/epanepucci/pumpkin) | Ezequiel Panepucci, Matheus Bernardi | Contrast set from percentiles, so hot pixels don't decide. Scrubbing and playing a series. d-spacing under the pointer. |
+
+And the ground we stand on:
+[MXCuBE](https://github.com/mxcube), where this viewer began;
+[h5web](https://github.com/silx-kit/h5web) and
+[FabIO](https://github.com/silx-kit/fabio) from silx-kit;
+[h5py](https://www.h5py.org), [hdf5plugin](https://github.com/silx-kit/hdf5plugin),
+[three.js](https://threejs.org), [FastAPI](https://fastapi.tiangolo.com);
+and everyone who gave them their evenings.
+
+If your name belongs here and is missing, the fault is ours. Please tell us.
+
+## Licence
+
+LGPL v3 or later: [COPYING.LESSER](COPYING.LESSER), [COPYING](COPYING).
