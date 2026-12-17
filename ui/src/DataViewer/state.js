@@ -89,6 +89,8 @@ export function useViewParams() {
 }
 
 const PREFS_KEY = 'sunshine';
+export const RAIL_MIN = 232; // width of the dataset panel, px
+export const RAIL_MAX = 464;
 const DEFAULT_PREFS = {
   colorMap: 'Inferno',
   invertColorMap: false,
@@ -104,6 +106,7 @@ const DEFAULT_PREFS = {
   follow: true,
   deep: false, // list the datasets of subfolders too
   theme: 'dark',
+  railWidth: 348,
 };
 
 export function usePrefs() {

@@ -12,6 +12,8 @@ import PeakView from './PeakView';
 import {
   datasetName,
   folderOf,
+  RAIL_MAX,
+  RAIL_MIN,
   useAsync,
   usePrefs,
   useViewParams,
@@ -52,6 +54,46 @@ function useLive() {
     };
   }, []);
   return live;
+}
+
+function railWidth(px) {
+  return Math.min(RAIL_MAX, Math.max(RAIL_MIN, Math.round(px)));
+}
+
+/** The right edge of the dataset panel: drag it to change the width. */
+function RailResize({ onResized }) {
+  const drag = useRef(null);
+  function end() {
+    if (drag.current && drag.current.width !== drag.current.from) {
+      onResized(drag.current.width);
+    }
+    drag.current = null;
+  }
+  return (
+    <div
+      className={styles.railResize}
+      title="Drag to resize"
+      onPointerDown={(e) => {
+        if (e.button !== 0) {
+          return;
+        }
+        e.preventDefault(); // no text selection
+        e.currentTarget.setPointerCapture(e.pointerId);
+        const app = e.currentTarget.parentElement;
+        const from = Number.parseInt(app.style.getPropertyValue('--rail'), 10);
+        drag.current = { app, from, width: from, x: e.clientX };
+      }}
+      onPointerMove={(e) => {
+        const d = drag.current;
+        if (d) {
+          // only the style while dragging; the preference is saved at the end
+          d.width = railWidth(d.from + e.clientX - d.x);
+          d.app.style.setProperty('--rail', `${d.width}px`);
+        }
+      }}
+      onLostPointerCapture={end}
+    />
+  );
 }
 
 export default function DataViewer() {
@@ -188,7 +230,11 @@ export default function DataViewer() {
   }
 
   return (
-    <div className={styles.app} data-theme={prefs.theme}>
+    <div
+      className={styles.app}
+      data-theme={prefs.theme}
+      style={{ '--rail': `${railWidth(prefs.railWidth)}px` }}
+    >
       <header className={styles.topbar}>
         <div className={styles.crumbs} title={path || ''}>
           {name ? (
@@ -231,6 +277,7 @@ export default function DataViewer() {
         onBrowse={browse}
         onOpen={open}
       />
+      <RailResize onResized={(w) => setPrefs({ railWidth: w })} />
 
       <main className={styles.centre}>
         {stage}

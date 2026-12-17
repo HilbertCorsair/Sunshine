@@ -39,7 +39,7 @@
   /* fill the window (the panels scroll inside) */
   height: 100%;
   display: grid;
-  grid-template-columns: 232px minmax(0, 1fr) 352px;
+  grid-template-columns: var(--rail) minmax(0, 1fr) 352px;
   grid-template-rows: 44px minmax(0, 1fr);
   grid-template-areas: 'top top top' 'rail centre side';
   background: var(--bg);
@@ -232,6 +232,22 @@
   padding: 10px 8px 20px;
 }
 
+/* drag to resize; mostly outside the rail, to leave its scrollbar free */
+.railResize {
+  grid-area: rail;
+  justify-self: end;
+  width: 8px;
+  margin-right: -7px;
+  z-index: 2;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.railResize:hover,
+.railResize:active {
+  background: linear-gradient(to right, var(--accent) 2px, transparent 2px);
+}
+
 .railHead {
   display: flex;
   justify-content: space-between;
@@ -378,6 +394,7 @@
 /* ---------- stage ---------- */
 .centre {
   grid-area: centre;
+  container-type: inline-size;
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto;
   background: var(--stage);
@@ -611,6 +628,24 @@
   padding: 10px 14px;
   background: var(--panel);
   border-top: 1px solid var(--line);
+}
+
+/* little room between the panels: the slider gets its own row */
+@container (max-width: 720px) {
+  .timeline {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    gap: 8px 12px;
+  }
+
+  .scrub {
+    grid-area: 1 / 1 / 2 / -1;
+  }
+}
+
+@container (max-width: 500px) {
+  .timeline {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
 }
 
 .transport {
@@ -1017,7 +1052,7 @@
 
 @media (max-width: 1280px) {
   .app {
-    grid-template-columns: 200px minmax(0, 1fr) 312px;
+    grid-template-columns: var(--rail) minmax(0, 1fr) 312px;
   }
 }
 

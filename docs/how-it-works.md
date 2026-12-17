@@ -96,6 +96,8 @@ Errors: 403 not an image or no permission · 404 not there · 416 frame or area 
 422 unreadable · 503 the decoder stopped, try again.
 
 The page's address: `?path` `&frame` `&sum` `&peak=x,y,w,h` `&root=folder`.
+Looks (theme, colours, width of the dataset panel: drag its edge, 232–464 px) stay in the
+browser's `localStorage`.
 
 ## Settings
 
